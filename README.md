@@ -43,8 +43,8 @@ curl -sL "<published URL>/prosthetic-hand.png" -o prosthetic-hand.png
 
 All reverted by a plain re-fetch. Re-apply after every refresh:
 
-1. **Anqido link** — the export points at `anqido.app/social`; this repo uses
-   the team workspace.
+1. **Links & Mins button** — the export points at `anqido.app/social`; this
+   repo points it at the team's Links & Mins Google Drive folder.
 2. **Ganesh A → Ganesh V** — including the `GA` avatar initials.
 3. **Team roster** — the export ships 10 people; this repo carries the union
    with the R&D org chart (24), alphabetised by name, with eight new role keys
@@ -133,7 +133,8 @@ default.
 ```bash
 python3 - <<'EOF'
 s = open('index.html', encoding='utf-8').read()
-s = s.replace('anqido.app/social', 'anqido.app/work/universal-limbs/my-desk')
+s = s.replace('https://anqido.app/social',
+              'https://drive.google.com/drive/folders/1L1xmF_FwWWys2wUZuGS2w5rsVaPhggEJ')
 s = s.replace('<div class="avatar">GA</div><div class="person-name">Ganesh A</div>',
               '<div class="avatar">GV</div><div class="person-name">Ganesh V</div>')
 open('index.html', 'w', encoding='utf-8').write(s)
